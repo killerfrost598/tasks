@@ -557,6 +557,17 @@
 
     <receiver android:name=".location.AndroidGeofenceTransitionIntentService$Broadcast"/>
 
+    <!-- The One bridge: arrival broadcasts from com.commitment.agent fire location reminders.
+         Package-targeted by the sender; payload is treated as untrusted (matched by proximity). -->
+    <receiver
+      android:name=".bridge.TheOnePlaceReceiver"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="com.commitment.agent.action.PLACE_ARRIVAL" />
+        <action android:name="com.commitment.agent.action.PLACE_VISIT" />
+      </intent-filter>
+    </receiver>
+
     <receiver
       android:name=".receivers.LocationProviderChangedReceiver"
       android:enabled="false"
